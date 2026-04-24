@@ -3,115 +3,45 @@
 <head>
     <title>Book Store PWA</title>
     <link rel="manifest" href="manifest.json">
-
-    <style>
-        body {
-            font-family: Arial;
-            background: #f5f5f5;
-            text-align: center;
-        }
-
-        h1 {
-            background: #4CAF50;
-            color: white;
-            padding: 10px;
-        }
-
-        .container {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        .book {
-            background: white;
-            margin: 15px;
-            padding: 15px;
-            width: 200px;
-            border-radius: 10px;
-            box-shadow: 0 0 10px gray;
-        }
-
-        img {
-            width: 100%;
-            height: 200px;
-            object-fit: cover;
-        }
-
-        button {
-            background: #4CAF50;
-            color: white;
-            border: none;
-            padding: 8px;
-            cursor: pointer;
-            border-radius: 5px;
-        }
-
-        #cart {
-            margin-top: 20px;
-            background: white;
-            padding: 10px;
-            border-radius: 10px;
-        }
-    </style>
 </head>
 
-<body>
+<body style="font-family: Arial; text-align: center;">
 
-<h1>📚 Book Store</h1>
+    <h1>📚 My Book Store</h1>
+    <p>Welcome to our online bookstore!</p>
 
-<div class="container">
-
-    <div class="book">
-        <img src="https://images-na.ssl-images-amazon.com/images/I/71aFt4+OTOL.jpg">
-        <h3>The Alchemist</h3>
-        <p>₹299</p>
-        <button onclick="addToCart('The Alchemist',299)">Add to Cart</button>
+    <div>
+        <h2>Book 1</h2>
+        <p>Title: The Alchemist</p>
+        <p>Price: ₹299</p>
+        <button onclick="buyBook('The Alchemist')">Buy</button>
     </div>
 
-    <div class="book">
-        <img src="https://images-na.ssl-images-amazon.com/images/I/81bsw6fnUiL.jpg">
-        <h3>Rich Dad Poor Dad</h3>
-        <p>₹350</p>
-        <button onclick="addToCart('Rich Dad Poor Dad',350)">Add to Cart</button>
+    <div>
+        <h2>Book 2</h2>
+        <p>Title: Rich Dad Poor Dad</p>
+        <p>Price: ₹350</p>
+        <button onclick="buyBook('Rich Dad Poor Dad')">Buy</button>
     </div>
 
-    <div class="book">
-        <img src="https://images-na.ssl-images-amazon.com/images/I/91bYsX41DVL.jpg">
-        <h3>Atomic Habits</h3>
-        <p>₹450</p>
-        <button onclick="addToCart('Atomic Habits',450)">Add to Cart</button>
+    <div>
+        <h2>Book 3</h2>
+        <p>Title: Atomic Habits</p>
+        <p>Price: ₹450</p>
+        <button onclick="buyBook('Atomic Habits')">Buy</button>
     </div>
 
-</div>
+    <script>
+        function buyBook(book) {
+            alert(book + " added to cart!");
+        }
 
-<div id="cart">
-    <h2>🛒 Cart</h2>
-    <ul id="cart-items"></ul>
-    <h3>Total: ₹<span id="total">0</span></h3>
-</div>
-
-<script>
-    let cart = [];
-    let total = 0;
-
-    function addToCart(name, price) {
-        cart.push(name);
-        total += price;
-
-        let li = document.createElement("li");
-        li.textContent = name + " - ₹" + price;
-        document.getElementById("cart-items").appendChild(li);
-
-        document.getElementById("total").innerText = total;
-    }
-
-    // Service Worker
-    if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('service-worker.js')
-        .then(() => console.log("Service Worker Registered"));
-    }
-</script>
+        // Register service worker
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('service-worker.js')
+            .then(() => console.log("Service Worker Registered"));
+        }
+    </script>
 
 </body>
 </html>
